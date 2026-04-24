@@ -1,0 +1,28 @@
+# OS Specific Files
+.DS_Store
+Thumbs.db
+*.swp
+*.lock
+
+# IDE and Editor Files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Environment and Secrets
+.env
+.env.*
+*.env
+
+# Logs and Temp
+*.log
+tmp/
+temp/
+.history/
+
+# Version Control
+.svn/
+.git/
+

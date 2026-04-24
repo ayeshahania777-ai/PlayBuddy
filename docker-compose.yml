@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: playbuddy_db
+    environment:
+      POSTGRES_USER: playbuddy
+      POSTGRES_PASSWORD: playbuddy123
+      POSTGRES_DB: playbuddy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U playbuddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: playbuddy_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://playbuddy:playbuddy123@db:5432/playbuddy_db
+      SECRET_KEY: playbuddy_super_secret_key_2024
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+volumes:
+  pgdata:

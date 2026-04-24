@@ -1,0 +1,41 @@
+# Flutter/Dart related
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+
+# Android specific
+android/**/generated/
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# iOS specific
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/DerivedData/
+ios/.generated/
+ios/.metadata/
+
+# Web specific
+web/index.html.js
+web/main.dart.js
+web/main.dart.js.map
+web/main.dart.js_1.part.js
+
+# Symbolication related
+app.*.symbols
+app.*.map.json
+
+# Local environment variables
+.env
