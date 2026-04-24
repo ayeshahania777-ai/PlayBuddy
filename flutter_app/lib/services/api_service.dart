@@ -49,17 +49,20 @@ class ApiService {
   }
 
   void _logResponse(http.Response res) {
-    developer.log('<-- ${res.statusCode} ${res.request?.url.path}', name: 'API');
+    developer.log('<-- ${res.statusCode} ${res.request?.url.path}',
+        name: 'API');
     developer.log('Response: ${res.body}', name: 'API');
   }
 
   Future<dynamic> _get(String path) async {
     _logRequest('GET', path);
     try {
-      final res = await http.get(
-        Uri.parse('${AppConstants.baseUrl}$path'),
-        headers: await _headers(),
-      ).timeout(const Duration(seconds: 10));
+      final res = await http
+          .get(
+            Uri.parse('${AppConstants.baseUrl}$path'),
+            headers: await _headers(),
+          )
+          .timeout(const Duration(seconds: 30));
       _logResponse(res);
       _checkStatus(res);
       return jsonDecode(res.body);
@@ -73,11 +76,13 @@ class ApiService {
   Future<dynamic> _post(String path, Map<String, dynamic> body) async {
     _logRequest('POST', path, body: body);
     try {
-      final res = await http.post(
-        Uri.parse('${AppConstants.baseUrl}$path'),
-        headers: await _headers(),
-        body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 10));
+      final res = await http
+          .post(
+            Uri.parse('${AppConstants.baseUrl}$path'),
+            headers: await _headers(),
+            body: jsonEncode(body),
+          )
+          .timeout(const Duration(seconds: 30));
       _logResponse(res);
       _checkStatus(res);
       return jsonDecode(res.body);
@@ -91,11 +96,13 @@ class ApiService {
   Future<dynamic> _put(String path, Map<String, dynamic> body) async {
     _logRequest('PUT', path, body: body);
     try {
-      final res = await http.put(
-        Uri.parse('${AppConstants.baseUrl}$path'),
-        headers: await _headers(),
-        body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 10));
+      final res = await http
+          .put(
+            Uri.parse('${AppConstants.baseUrl}$path'),
+            headers: await _headers(),
+            body: jsonEncode(body),
+          )
+          .timeout(const Duration(seconds: 30));
       _logResponse(res);
       _checkStatus(res);
       if (res.statusCode == 204) return null;
@@ -110,10 +117,12 @@ class ApiService {
   Future<void> _delete(String path) async {
     _logRequest('DELETE', path);
     try {
-      final res = await http.delete(
-        Uri.parse('${AppConstants.baseUrl}$path'),
-        headers: await _headers(),
-      ).timeout(const Duration(seconds: 10));
+      final res = await http
+          .delete(
+            Uri.parse('${AppConstants.baseUrl}$path'),
+            headers: await _headers(),
+          )
+          .timeout(const Duration(seconds: 30));
       _logResponse(res);
       _checkStatus(res);
     } catch (e) {
@@ -126,7 +135,8 @@ class ApiService {
   void _checkStatus(http.Response res) {
     if (res.statusCode >= 400) {
       final body = jsonDecode(res.body);
-      throw ApiException(body['detail'] ?? 'Something went wrong', res.statusCode);
+      throw ApiException(
+          body['detail'] ?? 'Something went wrong', res.statusCode);
     }
   }
 
@@ -150,7 +160,9 @@ class ApiService {
     String skillLevel = 'beginner',
   }) async {
     final data = await _post('/auth/register', {
-      'name': name, 'email': email, 'password': password,
+      'name': name,
+      'email': email,
+      'password': password,
       if (lastName != null) 'last_name': lastName,
       if (phone != null) 'phone': phone,
       if (age != null) 'age': age,
@@ -169,7 +181,8 @@ class ApiService {
   }
 
   Future<Map<String, dynamic>> login(String email, String password) async {
-    final data = await _post('/auth/login', {'email': email, 'password': password});
+    final data =
+        await _post('/auth/login', {'email': email, 'password': password});
     await saveToken(data['token']);
     return data;
   }
@@ -196,10 +209,11 @@ class ApiService {
   Future<String> uploadAvatar(String filePath) async {
     _logRequest('POST', '/users/me/avatar (Multipart)');
     try {
-      var request = http.MultipartRequest('POST', Uri.parse('${AppConstants.baseUrl}/users/me/avatar'));
+      var request = http.MultipartRequest(
+          'POST', Uri.parse('${AppConstants.baseUrl}/users/me/avatar'));
       request.headers.addAll(await _headers());
       request.files.add(await http.MultipartFile.fromPath('file', filePath));
-      var res = await request.send().timeout(const Duration(seconds: 15));
+      var res = await request.send().timeout(const Duration(seconds: 30));
       var responseBody = await res.stream.bytesToString();
       if (res.statusCode >= 400) {
         throw ApiException('Failed to upload image', res.statusCode);
@@ -223,7 +237,8 @@ class ApiService {
   }
 
   Future<List<UserModel>> getBuddies([String? query]) async {
-    final data = await _get('/users/me/buddies${query != null ? '?q=$query' : ''}');
+    final data =
+        await _get('/users/me/buddies${query != null ? '?q=$query' : ''}');
     return (data as List).map((x) => UserModel.fromJson(x)).toList();
   }
 
@@ -251,7 +266,8 @@ class ApiService {
 
   // ── SESSIONS ──────────────────────────────────────────────────────────────
 
-  Future<List<SessionModel>> getSessions({String? sport, String? city, String? skillLevel}) async {
+  Future<List<SessionModel>> getSessions(
+      {String? sport, String? city, String? skillLevel}) async {
     final params = <String, String>{};
     if (sport != null) params['sport'] = sport;
     if (city != null) params['city'] = city;
@@ -284,7 +300,8 @@ class ApiService {
     String skillLevel = 'beginner',
   }) async {
     final data = await _post('/sessions', {
-      'title': title, 'sport': sport,
+      'title': title,
+      'sport': sport,
       if (description != null) 'description': description,
       if (city != null) 'city': city,
       if (location != null) 'location': location,
@@ -335,7 +352,8 @@ class ApiService {
   }
 
   Future<MessageModel> sendMessage(int sessionId, String content) async {
-    final data = await _post('/sessions/$sessionId/messages', {'content': content});
+    final data =
+        await _post('/sessions/$sessionId/messages', {'content': content});
     return MessageModel.fromJson(data);
   }
 

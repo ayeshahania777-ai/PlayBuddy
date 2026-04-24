@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  static const primary = Color(0xFF00BFA5); // Teal
+  static const primary = Color(0xFF00BFA5);
   static const primaryDark = Color(0xFF00897B);
   static const primaryLight = Color(0xFF80CBC4);
-  static const accent = Color(0xFFFF7043); // Orange accent
+  static const accent = Color(0xFFFF7043);
   static const background = Color(0xFFF5F7FA);
   static const surface = Colors.white;
   static const textPrimary = Color(0xFF1A1A2E);
@@ -43,11 +43,14 @@ class AppTheme {
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-            textStyle:
-                GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 15),
+            textStyle: GoogleFonts.poppins(
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
+            ),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
@@ -80,8 +83,9 @@ class AppTheme {
           backgroundColor: AppColors.primaryLight.withOpacity(0.2),
           selectedColor: AppColors.primary,
           labelStyle: GoogleFonts.poppins(fontSize: 13),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
         ),
         bottomNavigationBarTheme: const BottomNavigationBarThemeData(
           backgroundColor: Colors.white,
@@ -94,17 +98,13 @@ class AppTheme {
 }
 
 class AppConstants {
-  // Change this to your backend IP when running on a real device
-  // Use http://10.0.2.2:8000 for Android emulator
-  // Use http://localhost:8000 for iOS simulator
-  // Use http://YOUR_MACHINE_IP:8000 for physical device
+  // ✅ Backend URL
   static String get baseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:8000';
-    return 'http://localhost:8000';
+    return 'https://playbuddy-fhui.onrender.com';
   }
 
-  static const sports = [
+  // ✅ Sports
+  static const List<String> sports = [
     'Cricket',
     'Football',
     'Badminton',
@@ -115,9 +115,15 @@ class AppConstants {
     'Hockey'
   ];
 
-  static const skillLevels = ['beginner', 'intermediate', 'advanced'];
+  // ✅ Skill levels
+  static const List<String> skillLevels = [
+    'beginner',
+    'intermediate',
+    'advanced'
+  ];
 
-  static const sportEmojis = {
+  // ✅ Emojis
+  static const Map<String, String> sportEmojis = {
     'Cricket': '🏏',
     'Football': '⚽',
     'Badminton': '🏸',
@@ -128,8 +134,12 @@ class AppConstants {
     'Hockey': '🏑',
   };
 
-  static String sportEmoji(String sport) => sportEmojis[sport] ?? '🏅';
+  // ✅ Emoji helper
+  static String sportEmoji(String sport) {
+    return sportEmojis[sport] ?? '🏅';
+  }
 
+  // ✅ Color helper
   static Color skillColor(String level) {
     switch (level) {
       case 'beginner':
